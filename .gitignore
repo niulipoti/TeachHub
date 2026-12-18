@@ -16,6 +16,9 @@ venv/
 config-local/
 identity.local.json
 
+# userlogin 演示服务账号表（明文密码，不推送公开仓库；本地保留供演示）
+userlogin/users.csv
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db

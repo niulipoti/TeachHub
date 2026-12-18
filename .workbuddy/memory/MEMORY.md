@@ -30,8 +30,9 @@
 ## 项目背景
 
 - 目标：构建一个覆盖高校全角色的通用智能体，以教师侧 F1–F6 为起点，后续在同体上扩展多角色/多技能。
-- 已创建 Agent 型专家「教学智助 teaching-hub」（已注册到专家中心），当前 **v1.7.0**（2026-12-18 迭代链：v1.2 CR-01~CR-06 → v1.3 共享分发挂载 → v1.4 取消第三迭代认证服务 → v1.7 知识库迁移行为改造）：10 个技能 = F1–F6 + profile-setup + course-context(F19) + notice-mail(F20) + artifact-archive(publish)；位于 `~/.workbuddy/plugins/marketplaces/my-experts/plugins/teaching-hub`，zip 在 `资料库/teaching-hub.zip`（24 文件 205.2KB）。v1.7 依据执行提示词 v1.5-exec + 需求变更2 把迁移规约固化进行为设定（目录名对齐/唯一事实源/权威源过滤/管控锁/降级话术/P2不自动写库/版本台账）；说明文档 `教学智助-v1.7-知识库迁移行为改造说明.md`（已入 ima 核心资料）。历史说明 v1.2/v1.3/v1.4 仍在 `需求文档/`。
+- 已创建 Agent 型专家「教学智助 teaching-hub」（已注册到专家中心），当前 **v1.8.0**（2026-12-18 迭代链：v1.2 CR-01~CR-06 → v1.3 共享分发挂载 → v1.4 取消第三迭代认证服务 → v1.7 知识库迁移行为改造 → v1.8 需求3鉴权迭代）：11 个技能 = F1–F6 + profile-setup + course-context(F19) + notice-mail(F20) + artifact-archive(publish) + **identity-auth(登录认证门禁)**；位于 `~/.workbuddy/plugins/marketplaces/my-experts/plugins/teaching-hub`，zip 在 `资料库/teaching-hub.zip`（28 文件 218.5KB）。v1.7 依据执行提示词 v1.5-exec 固化迁移规约；v1.8 依据 `userlogin/接口文档.md` 接入账号密码登录：说明文档 `教学智助-v1.8-需求3鉴权迭代说明.md`（工作区，未入 ima）。历史说明 v1.2/v1.3/v1.4/v1.7 仍在 `需求文档/` 与工作区根。
 - **数据侧 P0 未完成**（16 项里的 14 份权威原文 + 03 统一模板归位）：源文件不在当前工作区需管理员按执行提示词上传/归位；数据就绪前不对外宣称迁移完成。
 - 关键红线（v1.2）：原文引用块可核对；画像最小必要+告知同意+脱敏；PPT/Word 统一模板含 logo/封面/封底；F20 邮件阶段1仅草稿/复制、授权代发默认关闭；草案不入任何库，成品须教师 confirm_token + 去向二选一（未选默认个人资料库）；学生无 publish 权限直接 403；生成物不得作政策依据。
-- 第三个迭代（本地认证服务 auth-service）**已按要求取消（2026-12-18 11:03 用户指令）**：代码归档至 `C:\Users\niubozheng\Desktop\高校智能辅助智能体\_cancelled\third-iteration-auth-service\`（未删除，git 可恢复），不随专家包分发、不被智能体调用；8080 无监听。专家身份门禁与权限校验只认本机 `config/identity.json`（role/user_id/permissions/status/consent），不依赖外部登录/令牌。
-- 专家包保留全部其他功能：F1–F6、F19、F20、publish、画像采集、统一模板、原文核对、v1.3 共享挂载；CR-05/06 `confirm_token` 确认门禁独立于认证服务，继续保留。
+- 第三个迭代（本地认证服务 auth-service / 8080）**已按要求取消（2026-12-18 11:03）**：归档至 `_cancelled/third-iteration-auth-service\`（git 可恢复），不随包分发、不被调用。
+- **v1.8 需求3鉴权（16:00 用户指令，覆盖接口文档"不参与门禁"原声明）**：新增 `identity-auth` 技能，对接独立轻量服务 `userlogin`（`POST 127.0.0.1:8000/auth`，FastAPI+CSV，无令牌/会话，不随包分发）。用户输入手机号+密码→服务端核验返回姓名+角色→`scripts/auth_client.py` 脱敏+角色映射→写 `config/auth_state.json`（唯一身份权限依据，不含手机号/密码/真名）。角色映射：教师全功能、管理员仅F1/F2只读+运维、学生全关、未知最小权限；模型不得放宽。凭据不落盘不回显；密码错与号不存在统一话术；服务不可达降级不放行。`config/identity.json` 降为认证后补充画像、禁提权；`profile-setup` 同步降级。confirm_token 与登录认证相互独立。打包排除 auth_state.json，仅带 example。
+- 专家包保留全部其他功能：F1–F6、F19、F20、publish、画像采集、统一模板、原文核对、v1.3 共享挂载、v1.7 迁移规约；CR-05/06 confirm_token 继续保留。
