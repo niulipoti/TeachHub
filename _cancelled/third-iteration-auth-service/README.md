@@ -54,10 +54,12 @@ auth-service/
 
 ## 角色与权限
 
-默认矩阵（见 `config.py` 的 `ROLE_PERMISSIONS`）：
-- 任课教师 / 教务老师：F1-F6 全部
+默认矩阵（见 `config.py` 的 `ROLE_PERMISSIONS`，与专家包 v1.2 一致）：
+- 任课教师 / 教务老师：F1–F6、F19 课程上下文、F20 邮件代发、publish 确认入库
 - 管理员：仅 F1、F2（只读）
-- 学生 / 访客：无
+- 学生 / 访客：无；学生调用 publish 直接 403（CR-06 禁止学生入库）
+
+F20 邮件授权代发默认关闭（`AUTH_MAIL_SEND_ENABLED` 默认 `0`）：关闭时返回 403，阶段 1 仅用通知草稿/复制（F6）；开启后仍需服务端 `confirm_token` + 白名单收件人 + 教师确认。
 
 智能体调用功能前必须携带令牌访问 `POST /api/v1/features/{feature}/invoke`，未认证 401、越权 403，通过后才会执行对应技能。
 

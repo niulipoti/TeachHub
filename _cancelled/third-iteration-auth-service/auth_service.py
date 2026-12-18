@@ -167,7 +167,7 @@ def logout(token: str) -> Dict[str, Any]:
 
 
 def require_permission(token: str, feature: str) -> Dict[str, Any]:
-    """功能访问前置拦截：未认证 -> 401；角色无权限 -> 403。"""
+    """功能访问前置拦截：未认证 -> 401；角色无权限 -> 403；功能被开关关闭 -> 403。"""
     session = _get_valid_session(token)
     role = session["role"]
     allowed = config.ROLE_PERMISSIONS.get(role, set())
@@ -178,6 +178,14 @@ def require_permission(token: str, feature: str) -> Dict[str, Any]:
         })
         raise AuthError(ErrorCode.FORBIDDEN,
                         f"角色 {config.ROLE_LABELS.get(role, role)} 无权使用 {feature}（{config.FEATURES.get(feature, '')}）")
+    # CR-05：邮件授权代发默认关闭，阶段 1 只允许草稿/复制
+    if feature == "F20" and not config.MAIL_SEND_ENABLED:
+        store.append_audit({
+            "event": "ACCESS_DENIED", "user_id": session["user_id"],
+            "role": role, "feature": feature, "reason": "feature_disabled",
+        })
+        raise AuthError(ErrorCode.FORBIDDEN,
+                        "F20 通知邮件授权代发默认关闭（AUTH_MAIL_SEND_ENABLED=0）；阶段 1 请使用通知草稿/复制（F6）")
     store.append_audit({
         "event": "ACCESS_GRANTED", "user_id": session["user_id"],
         "role": role, "feature": feature,

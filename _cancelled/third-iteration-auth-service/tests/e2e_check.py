@@ -31,6 +31,14 @@ def main():
     show("5 教师访问 F3（应授权）", s.post(
         f"{BASE}/api/v1/features/F3/invoke", headers=H,
         json={"course": "数据结构", "semester": "2025-2"}, timeout=5))
+    show("5b 教师访问 F19 课程上下文（应授权）", s.post(
+        f"{BASE}/api/v1/features/F19/invoke", headers=H,
+        json={"action": "view"}, timeout=5))
+    show("5c 教师访问 publish 入库（应授权）", s.post(
+        f"{BASE}/api/v1/features/publish/invoke", headers=H,
+        json={"destination": "personal"}, timeout=5))
+    show("5d 教师访问 F20 邮件代发（默认关闭，应 403）", s.post(
+        f"{BASE}/api/v1/features/F20/invoke", headers=H, json={}, timeout=5))
 
     show("6 无令牌访问（应 401）", s.post(
         f"{BASE}/api/v1/features/F3/invoke", json={}, timeout=5))
@@ -47,6 +55,16 @@ def main():
     show("9 管理员访问 F3（应 403）", s.post(
         f"{BASE}/api/v1/features/F3/invoke",
         headers={"Authorization": f"Bearer {atoken}"}, json={}, timeout=5))
+
+    # 学生禁止入库（CR-06）：学生无 publish 权限，直接 403
+    r = s.post(f"{BASE}/api/v1/auth/login", json={
+        "account": "2025123456", "password": " Stu@2025! "
+    }, timeout=5)
+    stoken = r.json()["data"]["access_token"]
+    show("9b 学生登录", r)
+    show("9c 学生访问 publish 入库（应 403）", s.post(
+        f"{BASE}/api/v1/features/publish/invoke",
+        headers={"Authorization": f"Bearer {stoken}"}, json={}, timeout=5))
 
     # 错误密码校验
     show("10 错误密码（应 401）", s.post(f"{BASE}/api/v1/auth/login", json={
