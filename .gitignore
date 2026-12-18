@@ -1,0 +1,20 @@
+# 运行时产物与敏感数据（不入库）
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# 本地认证服务运行数据：数据库、审计原始日志、服务日志
+auth-service/data/*.db
+auth-service/data/*.sqlite*
+auth-service/data/*.jsonl
+auth-service/data/*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
