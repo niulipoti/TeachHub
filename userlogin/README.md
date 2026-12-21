@@ -31,11 +31,18 @@ python -m pytest -q
 响应体：
 
 ```json
-{ "is_user": true, "name": "张伟", "role": "教师" }
+{ "is_user": true, "name": "张伟", "role": "教师", "student_ref": null }
+```
+
+学生命中示例：
+
+```json
+{ "is_user": true, "name": "王强", "role": "学生", "student_ref": "S2301001" }
 ```
 
 - 命中用户：`is_user=true`，并返回 `name` 与 `role`（教师 / 学生 / 管理员）。
-- 未命中（密码错误或手机号不存在）：`is_user=false`，`name`、`role` 为 `null`（HTTP 200）。
+- `student_ref`：命中且角色为学生时返回虚构脱敏学籍引用（如 `S2301001`）；教师/管理员为 `null`；不是真实学号。
+- 未命中（密码错误或手机号不存在）：`is_user=false`，`name`、`role`、`student_ref` 均为 `null`（HTTP 200），不区分失败原因。
 
 用户数据来自同目录 `users.csv`（UTF-8 BOM）。
 

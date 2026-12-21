@@ -1,0 +1,5 @@
+rule_id,rule_type,scope,condition,action,version,effective_date
+R001,学分上限,全校,max_credit=26; min_credit=12,拦截超选,2025.1,2025-09-01
+R002,先修条件,课程,prerequisite_grade>=60,拦截未达标,2025.1,2025-09-01
+R003,课程容量,课程,enrolled>=capacity,标记满员,2025.1,2025-09-01
+R004,时间冲突,全校,same_timeslot,提示冲突,2025.1,2025-09-01

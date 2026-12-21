@@ -16,6 +16,7 @@ class AuthResponse(BaseModel):
     is_user: bool
     name: str | None = None
     role: str | None = None
+    student_ref: str | None = None  # 虚构脱敏学籍引用；仅学生有值，教师/管理员为 null
 
 
 app = FastAPI()
@@ -34,4 +35,6 @@ def authenticate(request: AuthRequest) -> AuthResponse:
     user = find_user(request.phone, request.password)
     if user is None:
         return AuthResponse(is_user=False)
-    return AuthResponse(is_user=True, name=user["name"], role=user["role"])
+    # CSV 空字段读出来是 ""，归一为 None；教师/管理员不返回学籍引用
+    ref = (user.get("student_ref") or "").strip() or None
+    return AuthResponse(is_user=True, name=user["name"], role=user["role"], student_ref=ref)

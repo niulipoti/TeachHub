@@ -1,0 +1,8 @@
+course_id,course_name,credit,capacity,enrolled,schedule,prerequisite
+MATH201,高等数学（下）,4,120,118,周一 1-2 节,MATH101
+CS302,数据结构,4,60,60,周二 3-4 节,CS201
+CS401,数据库系统,3,45,30,周三 1-2 节,CS302
+FIN305,中级财务管理,3,50,22,周四 5-6 节,FIN201
+PE102,体育（二）,1,80,75,周五 3-4 节,
+ECO205,高数,3,,40,周一 3-4 节,MATH101
+CS302,数据结构,4,60,60,周二 3-4 节,CS201
