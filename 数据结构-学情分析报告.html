@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《数据结构》学情分析报告</title>
+<style>
+  :root{
+    --navy:#1F4E79; --blue:#2E75B6; --blue-l:#5B9BD5; --pale:#F2F6FB;
+    --line:#BFC9D9; --ink:#233043; --ink2:#5b6b7f; --muted:#8a98a9;
+    --bg:#eef2f7; --card:#ffffff; --warn:#C0392B; --warn-l:#E74C3C;
+    --amber:#D98A00; --green:#2E8B57; --shadow:0 2px 14px rgba(31,78,121,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:28px 18px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+
+  /* header */
+  .hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:16px;padding:30px 34px 26px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .hero:after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero h1{font-size:27px;font-weight:700;letter-spacing:.5px}
+  .hero .sub{margin-top:6px;font-size:14px;opacity:.9}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13px;opacity:.95}
+  .meta span b{font-weight:600}
+  .badge{position:absolute;right:24px;top:24px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:20px;font-size:12px;letter-spacing:.5px;z-index:1}
+
+  /* section */
+  .sec{background:var(--card);border-radius:14px;padding:24px 26px;margin-top:18px;box-shadow:var(--shadow)}
+  .sec h2{font-size:17px;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .sec h2 .no{background:var(--navy);color:#fff;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+  .sec h3{font-size:14px;color:var(--blue);margin:18px 0 10px}
+
+  /* four-block tag */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:4px}
+  .flow div{background:var(--pale);border:1px solid #e2ebf6;border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+  .flow div b{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .kpi{background:linear-gradient(180deg,#fff,#f8fbff);border:1px solid #e2ebf6;border-radius:12px;padding:16px 14px;text-align:center}
+  .kpi .v{font-size:30px;font-weight:700;color:var(--navy);line-height:1.1}
+  .kpi .v small{font-size:14px;font-weight:500;color:var(--ink2)}
+  .kpi .l{font-size:12.5px;color:var(--ink2);margin-top:6px}
+  .kpi.warn .v{color:var(--warn)}
+
+  /* filter */
+  .filterbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--pale);border:1px solid #e2ebf6;border-radius:10px;padding:12px 16px;margin-bottom:18px}
+  .filterbar label{font-size:13px;color:var(--ink2);font-weight:600}
+  select{font-family:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:#fff;cursor:pointer;outline:none}
+  select:focus{border-color:var(--blue)}
+  .chip{font-size:12px;color:var(--muted);margin-left:auto}
+
+  /* charts grid */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .chartbox{border:1px solid #e8eef6;border-radius:12px;padding:16px 18px;background:#fcfdff}
+  .chartbox .t{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+  .chartbox .d{font-size:12px;color:var(--muted);margin-bottom:12px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .axis{font-size:11px;fill:var(--muted)}
+  .bar-lbl{font-size:11px;fill:var(--ink2)}
+  .gridline{stroke:#eef2f7;stroke-width:1}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th,td{padding:9px 12px;text-align:center;border-bottom:1px solid #eef2f7}
+  th{background:var(--pale);color:var(--navy);font-weight:600;font-size:12.5px}
+  tbody tr:hover{background:#f7faff}
+  td.left,th.left{text-align:left}
+  .pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11.5px;font-weight:600}
+  .pill.g{background:#e7f4ec;color:var(--green)} .pill.a{background:#fdf2dc;color:var(--amber)} .pill.r{background:#fbe9e7;color:var(--warn)}
+
+  /* weak list */
+  .weak{display:flex;flex-direction:column;gap:10px}
+  .wi{display:flex;gap:12px;align-items:flex-start;background:#fcfdff;border:1px solid #e8eef6;border-radius:10px;padding:12px 14px}
+  .wi .ic{flex:0 0 30px;height:30px;border-radius:8px;background:#fbe9e7;color:var(--warn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .wi .tx{font-size:13px;color:var(--ink)} .wi .tx b{color:var(--navy)}
+
+  /* note */
+  .note{font-size:12.5px;color:var(--ink2);background:var(--pale);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px}
+  .note.warn{border-left-color:var(--amber)}
+  .disc{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+  .disc .dt{color:var(--warn);font-weight:600}
+  code{background:#eef2f7;padding:1px 6px;border-radius:5px;font-size:12px;color:var(--navy)}
+  @media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="badge">数据分析草案 · 需授权人员确认</span>
+    <h1>《数据结构》学情分析报告</h1>
+    <div class="sub">课程编号 C004 · 3学分 · 任课教师 冯刚（T004） · 先修 C003 程序设计基础 · 周四第5-6节</div>
+    <div class="meta">
+      <span>统计周期：<b>2023-2024-1 至 2025-2026-2（共 6 个学期）</b></span>
+      <span>数据来源：<b>线上教学数据 API（v1.2）</b></span>
+      <span>生成时间：<b>2026-12-22</b></span>
+      <span>口径版本：<b>D1–D7 数据字典</b></span>
+    </div>
+  </div>
+
+  <!-- 1 数据来源 -->
+  <div class="sec">
+    <h2><span class="no">1</span>数据来源与报告结构</h2>
+    <div class="flow">
+      <div><b>① 数据来源</b>线上教学数据 API（ courses / enrollments ），技能层按 C004 内存过滤聚合；本地《学生课程成绩汇总.xlsx》交叉核对一致。</div>
+      <div><b>② 统计口径</b>挂科率=grade&lt;60 已选记录数 ÷ 有效成绩记录数；空值不计分母；按 offering_id 去重，成绩字符串数值化。</div>
+      <div><b>③ 结果</b>总体分布、挂科率、学期趋势、教学班对比、薄弱点定位（下方图表支持学期筛选）。</div>
+      <div><b>④ 限制与待确认</b>仅课程/班级聚合，无个人明细；知识点级数据缺失，薄弱点仅到学期/班级维度。</div>
+    </div>
+    <div class="note">本报告为<strong>只读聚合</strong>结果：不输出任何个人成绩、学号、姓名或可反推个人的组合字段；图表按课程/班级/学期维度呈现。</div>
+  </div>
+
+  <!-- 2 统计口径 -->
+  <div class="sec">
+    <h2><span class="no">2</span>统计口径（可复核）</h2>
+    <table>
+      <thead><tr><th class="left">指标</th><th class="left">分子</th><th class="left">分母</th><th class="left">去重 / 清洗规则</th></tr></thead>
+      <tbody>
+        <tr><td class="left">挂科率</td><td class="left">成绩 &lt; 60 的有效记录数 = <b>4</b></td><td class="left">有效成绩记录数 = <b>119</b></td><td class="left">按 course_id=C004、offering_id 唯一键；退课空值不计分母</td></tr>
+        <tr><td class="left">分段占比</td><td class="left">各分段人数</td><td class="left">有效成绩记录数 = 119</td><td class="left">5 段互斥划分；成绩字符串数值化（D5）</td></tr>
+        <tr><td class="left">学期均分</td><td class="left">该学期有效成绩求和</td><td class="left">该学期有效成绩记录数</td><td class="left">按 term 分组；空值单列（D6）</td></tr>
+        <tr><td class="left">退课/空值</td><td class="left">退课记录 = 5</td><td class="left">全量记录 = 124</td><td class="left">退课 5 条成绩为空，单独计一类，不计入达标</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn">脏数据处理：容量字段全量为 NULL（D6 空值，不影响成绩统计）；退课 5 条成绩为空按"未知"处理，不默认合格；重修 4 条、补考 4 条成绩有效，计入对应学期聚合。</div>
+  </div>
+
+  <!-- 3 结果 -->
+  <div class="sec">
+    <h2><span class="no">3</span>结果</h2>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="filterbar">
+      <label for="termSel">学期筛选：</label>
+      <select id="termSel">
+        <option value="ALL">全部学期（汇总）</option>
+      </select>
+      <span class="chip" id="filterChip">当前显示：全部 119 条有效成绩</span>
+    </div>
+
+    <div class="grid2">
+      <div class="chartbox">
+        <div class="t">成绩分段分布</div>
+        <div class="d" id="distDesc">按分数段统计人数与占比（N=119）</div>
+        <svg id="distChart" viewBox="0 0 500 260"></svg>
+      </div>
+      <div class="chartbox">
+        <div class="t">学期趋势</div>
+        <div class="d">平均分（折线） · 挂科率（标注）—— 6 个学期</div>
+        <svg id="trendChart" viewBox="0 0 500 260"></svg>
+      </div>
+    </div>
+
+    <h3>教学班对比（按 offering_id 聚合）</h3>
+    <div class="chartbox">
+      <div class="t">各班平均分与挂科率</div>
+      <div class="d">仅班级维度，无个人明细</div>
+      <svg id="classChart" viewBox="0 0 900 300"></svg>
+    </div>
+
+    <h3>学期明细表</h3>
+    <table id="termTable">
+      <thead><tr><th>学期</th><th>有效成绩数</th><th>平均分</th><th>及格率</th><th>挂科数</th><th>挂科率</th><th>状态评级</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- 4 薄弱点 + 限制 -->
+  <div class="sec">
+    <h2><span class="no">4</span>薄弱点定位与限制</h2>
+    <div class="weak" id="weakList"></div>
+    <div class="note warn" style="margin-top:16px">
+      <b>限制与待确认：</b>① 数据集无知识点/题目级作答明细，薄弱点仅能定位到学期与教学班维度，无法归因到具体知识点；如需知识点级分析，需补充过程性考核或题目级数据。② 挂科样本量小（4 条），比率波动对单条记录敏感，解读需谨慎。③ 本报告不代表教学效果定论，需授权人员确认后使用，不作为正式结论。
+    </div>
+  </div>
+
+  <div class="disc">
+    <span><b class="dt">数据分析草案，需授权人员确认，不作为正式结论。</b></span>
+    <span>依据：学生课程成绩汇总.xlsx / 线上教学数据 API（courses、enrollments）· 课程编号 C004 · 数据字典 D1–D7 · 生成日期 2026-12-22</span>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  overall: {total:124, valid:119, null:5, withdraw:5, avg:76.14, median:76.0, max:99.0, min:48.0, std:9.99},
+  bands: [
+    {label:'<60',count:4,pct:3.4},{label:'60-69',count:32,pct:26.9},
+    {label:'70-79',count:41,pct:34.5},{label:'80-89',count:29,pct:24.4},{label:'90-100',count:13,pct:10.9}
+  ],
+  fail:{numerator:4,denominator:119,rate:3.36},
+  terms:[
+    {term:'2023-2024-1',n:19,avg:74.47,fail:1,rate:5.26,bands:{'<60':1,'60-69':7,'70-79':5,'80-89':5,'90-100':1}},
+    {term:'2023-2024-2',n:23,avg:76.13,fail:0,rate:0.0,bands:{'<60':0,'60-69':5,'70-79':11,'80-89':6,'90-100':1}},
+    {term:'2024-2025-1',n:21,avg:76.0,fail:2,rate:9.52,bands:{'<60':2,'60-69':5,'70-79':5,'80-89':5,'90-100':4}},
+    {term:'2024-2025-2',n:18,avg:77.83,fail:0,rate:0.0,bands:{'<60':0,'60-69':5,'70-79':6,'80-89':5,'90-100':2}},
+    {term:'2025-2026-1',n:15,avg:76.2,fail:0,rate:0.0,bands:{'<60':0,'60-69':4,'70-79':6,'80-89':4,'90-100':1}},
+    {term:'2025-2026-2',n:23,avg:76.3,fail:1,rate:4.35,bands:{'<60':1,'60-69':6,'70-79':8,'80-89':4,'90-100':4}}
+  ],
+  classes:[
+    {class:'O20231-C004',n:19,avg:74.47,min:58,rate:5.26},
+    {class:'O20232-C004',n:23,avg:76.13,min:64,rate:0.0},
+    {class:'O20241-C004',n:21,avg:76.0,min:48,rate:9.52},
+    {class:'O20242-C004',n:18,avg:77.83,min:63,rate:0.0},
+    {class:'O20251-C004',n:15,avg:76.2,min:61,rate:0.0},
+    {class:'O20252-C004',n:23,avg:76.3,min:52,rate:4.35}
+  ],
+  status:{正常:111,重修:4,补考:4,退课:5},
+  weak:{
+    band60_69:32,band60_69_pct:26.9,
+    fail_terms:['2023-2024-1','2024-2025-1','2025-2026-2'],
+    low_avg_term:'2023-2024-1',low_avg_val:74.47
+  }
+};
+const C={navy:'#1F4E79',blue:'#2E75B6',blueL:'#5B9BD5',pale:'#F2F6FB',line:'#BFC9D9',ink2:'#5b6b7f',muted:'#8a98a9',warn:'#C0392B',amber:'#D98A00',green:'#2E8B57'};
+const BAND_COLORS={'<60':'#C0392B','60-69':'#E08A3C','70-79':'#2E75B6','80-89':'#3F9E78','90-100':'#1F4E79'};
+const BAND_KEYS=['<60','60-69','70-79','80-89','90-100'];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;}
+function pctR(v){return Math.round(v*100)/100;}
+
+/* KPI */
+(function(){
+  const o=DATA.overall,f=DATA.fail;
+  const items=[
+    {v:o.valid,l:'有效成绩记录数',u:''},
+    {v:o.avg,l:'平均分',u:''},
+    {v:o.median,l:'中位数',u:''},
+    {v:f.rate+'%',l:'挂科率 ('+f.numerator+'/'+f.denominator+')',u:'',warn:true},
+    {v:o.std,l:'标准差',u:''}
+  ];
+  document.getElementById('kpis').innerHTML=items.map(i=>
+    `<div class="kpi ${i.warn?'warn':''}"><div class="v">${i.v}</div><div class="l">${i.l}</div></div>`).join('');
+})();
+
+/* filter init */
+(function(){
+  const sel=document.getElementById('termSel');
+  DATA.terms.forEach(t=>{const o=document.createElement('option');o.value=t.term;o.textContent=t.term;sel.appendChild(o);});
+  sel.addEventListener('change',render);
+})();
+
+function currentScope(){
+  const v=document.getElementById('termSel').value;
+  if(v==='ALL')return {bands:DATA.bands.map(b=>({label:b.label,count:b.count,pct:b.pct})),n:DATA.overall.valid,label:'全部 119 条有效成绩'};
+  const t=DATA.terms.find(x=>x.term===v);
+  const bands=BAND_KEYS.map(k=>({label:k,count:t.bands[k],pct:pctR(t.bands[k]/t.n*100)}));
+  return {bands,n:t.n,label:v+' · '+t.n+' 条有效成绩'};
+}
+
+/* 分段柱状图 */
+function drawDist(){
+  const svg=document.getElementById('distChart');svg.innerHTML='';
+  const sc=currentScope();
+  document.getElementById('distDesc').textContent=`按分数段统计人数与占比（N=${sc.n}）`;
+  const W=500,H=260,pad={l:52,r:16,t:18,b:42};
+  const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+  const max=Math.max(...sc.bands.map(b=>b.count),1);
+  const bw=iw/sc.bands.length*0.62,gap=iw/sc.bands.length;
+  // grid
+  for(let i=0;i<=4;i++){
+    const y=pad.t+ih-ih*i/4;
+    svg.appendChild(el('line',{x1:pad.l,y1:y,x2:W-pad.r,y2:y,class:'gridline'}));
+    svg.appendChild(el('text',{x:pad.l-8,y:y+4,'text-anchor':'end',class:'axis'},Math.round(max*i/4)));
+  }
+  sc.bands.forEach((b,i)=>{
+    const x=pad.l+i*gap+(gap-bw)/2,h=ih*b.count/max,y=pad.t+ih-h;
+    svg.appendChild(el('rect',{x:x,y:y,width:bw,height:h,rx:5,fill:BAND_COLORS[b.label],opacity:.92}));
+    svg.appendChild(el('text',{x:x+bw/2,y:y-6,'text-anchor':'middle',style:'font-size:12px;font-weight:700;fill:'+C.ink2},b.count));
+    svg.appendChild(el('text',{x:x+bw/2,y:pad.t+ih+16,'text-anchor':'middle',class:'bar-lbl'},b.label));
+    svg.appendChild(el('text',{x:x+bw/2,y:pad.t+ih+30,'text-anchor':'middle',class:'axis'},b.pct+'%'));
+  });
+}
+
+/* 学期趋势折线 */
+function drawTrend(){
+  const svg=document.getElementById('trendChart');svg.innerHTML='';
+  const W=500,H=260,pad={l:44,r:20,t:18,b:48};
+  const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+  const ts=DATA.terms,avgs=ts.map(t=>t.avg);
+  const lo=70,hi=80;
+  const X=i=>pad.l+iw*i/(ts.length-1);
+  const Y=v=>pad.t+ih-(v-lo)/(hi-lo)*ih;
+  for(let v=lo;v<=hi;v+=2){
+    const y=Y(v);svg.appendChild(el('line',{x1:pad.l,y1:y,x2:W-pad.r,y2:y,class:'gridline'}));
+    svg.appendChild(el('text',{x:pad.l-8,y:y+4,'text-anchor':'end',class:'axis'},v));
+  }
+  // area
+  let d='M '+X(0)+' '+Y(avgs[0]);
+  ts.forEach((t,i)=>{if(i)d+=' L '+X(i)+' '+Y(t.avg);});
+  svg.appendChild(el('path',{d:d,fill:'none',stroke:C.blue,'stroke-width':2.5}));
+  ts.forEach((t,i)=>{
+    svg.appendChild(el('circle',{cx:X(i),cy:Y(t.avg),r:4.5,fill:'#fff',stroke:C.blue,'stroke-width':2.5}));
+    svg.appendChild(el('text',{x:X(i),y:Y(t.avg)-10,'text-anchor':'middle',style:'font-size:10px;fill:'+C.navy},t.avg));
+    // term label rotated
+    const lbl=t.term.replace('20','');
+    const tx=el('text',{x:X(i),y:pad.t+ih+14,'text-anchor':'end',class:'axis',transform:'rotate(-35 '+X(i)+' '+(pad.t+ih+14)+')'},t.term);
+    svg.appendChild(tx);
+    // fail rate pill under point if >0
+    if(t.fail>0){svg.appendChild(el('text',{x:X(i),y:Y(t.avg)+20,'text-anchor':'middle',style:'font-size:10px;fill:'+C.warn},'挂科'+t.fail));}
+  });
+}
+
+/* 教学班对比：横向条 + 均分标注 */
+function drawClasses(){
+  const svg=document.getElementById('classChart');svg.innerHTML='';
+  const W=900,H=300,pad={l:110,r:120,t:16,b:26};
+  const iw=W-pad.l-pad.r,rowH=(H-pad.t-pad.b)/DATA.classes.length;
+  const lo=70,hi=80;
+  const X=v=>pad.l+iw*(v-lo)/(hi-lo);
+  // axis ticks
+  for(let v=lo;v<=hi;v+=2){
+    const x=X(v);svg.appendChild(el('line',{x1:x,y1:pad.t,x2:x,y2:H-pad.b,class:'gridline'}));
+    svg.appendChild(el('text',{x:x,y:H-pad.b+16,'text-anchor':'middle',class:'axis'},v));
+  }
+  DATA.classes.forEach((c,i)=>{
+    const y=pad.t+i*rowH+rowH/2-9;
+    const color=c.rate>0?C.warn:C.blue;
+    svg.appendChild(el('text',{x:pad.l-10,y:y+9,'text-anchor':'end',class:'bar-lbl'},c.class));
+    svg.appendChild(el('rect',{x:pad.l,y:y,width:Math.max(X(c.avg)-pad.l,2),height:18,rx:4,fill:color,opacity:.85}));
+    svg.appendChild(el('text',{x:X(c.avg)+8,y:y+13,style:'font-size:12px;font-weight:600;fill:'+C.navy},c.avg+' 分'));
+    const rc=c.rate>0?C.warn:C.green;
+    svg.appendChild(el('text',{x:W-pad.r+16,y:y+13,style:'font-size:12px;fill:'+rc},'挂科 '+c.rate+'%'));
+  });
+}
+
+/* 学期表 */
+function drawTable(){
+  const tb=document.querySelector('#termTable tbody');tb.innerHTML='';
+  DATA.terms.forEach(t=>{
+    const pass=pctR(100-t.rate);
+    let rateClass=t.rate>=8?'r':(t.rate>0?'a':'g');
+    let rateTxt=t.rate>=8?'需关注':(t.rate>0?'正常':'良好');
+    const passClass=pass>=95?'g':(pass>=90?'a':'r');
+    tb.innerHTML+=`<tr>
+      <td>${t.term}</td><td>${t.n}</td><td>${t.avg}</td>
+      <td><span class="pill ${passClass}">${pass}%</span></td>
+      <td>${t.fail}</td><td><span class="pill ${rateClass}">${t.rate}%</span></td>
+      <td><span class="pill ${rateClass}">${rateTxt}</span></td></tr>`;
+  });
+}
+
+/* 薄弱点 */
+function drawWeak(){
+  const w=DATA.weak;
+  const items=[
+    {ic:'!',t:`<b>低分段集中：</b>60–69 分段共 ${w.band60_69} 人，占 ${w.band60_69_pct}%`,d:'为最大风险积累区，建议作为教学改进首要关注对象'},
+    {ic:'!',t:`<b>挂科率峰值学期：</b>2024-2025-1 达 9.52%（2/21）`,d:'该学期挂科数最高，需回溯教学内容与考核难度'},
+    {ic:'!',t:`<b>均分最低学期：</b>${w.low_avg_term}（${w.low_avg_val} 分）`,d:'低于全周期均分 76.14，可作为教学质量跟踪起点'},
+    {ic:'!',t:`<b>挂科分布：</b>${w.fail_terms.join('、')}`,d:'挂科在 3 个学期出现，另 3 个学期为零，波动需结合样本量解读'}
+  ];
+  document.getElementById('weakList').innerHTML=items.map(i=>
+    `<div class="wi"><div class="ic">${i.ic}</div><div class="tx">${i.t}<div style="font-size:12px;color:#8a98a9;margin-top:2px">${i.d}</div></div></div>`).join('');
+}
+
+function render(){drawDist();drawTrend();drawClasses();drawTable();drawWeak();
+  document.getElementById('filterChip').textContent='当前显示：'+currentScope().label;}
+render();
+</script>
+</body>
+</html>

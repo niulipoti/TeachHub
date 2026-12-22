@@ -22,6 +22,9 @@ identity.local.json
 # userlogin 演示服务账号表（明文密码，不推送公开仓库；本地保留供演示）
 userlogin/users.csv
 
+# 脱敏前的原始成绩源表（含学生/教师实名，不入库；脱敏后数据已在 data/教务系统/*.csv）
+data/学生课程成绩汇总.xlsx
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db
